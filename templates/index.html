@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow Automation Agent</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f5f6fa;color:#1f2430}
+.wrap{max-width:960px;margin:0 auto;padding:28px 18px}
+h1{margin:0 0 4px;font-size:26px}.sub{color:#5b6475;margin:0 0 22px}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:18px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input[type=file],input[type=url],input[type=date]{width:100%;padding:10px;border:1px solid #d5d9e2;border-radius:8px;font-size:14px;background:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1;min-width:220px}
+button{border:0;border-radius:8px;padding:11px 18px;font-size:14px;font-weight:600;cursor:pointer}
+.primary{background:#3b5bdb;color:#fff}.ghost{background:#e9ecf5;color:#1f2430}
+button:disabled{opacity:.6;cursor:wait}.actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.stat{background:#f5f6fa;border-radius:10px;padding:12px;text-align:center}.stat b{display:block;font-size:24px}
+.stat span{font-size:12px;color:#5b6475}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}
+.high{background:#e03131}.medium{background:#f08c00}.low{background:#4c6ef5}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #eceef4;vertical-align:top}
+th{color:#5b6475;font-size:12px;text-transform:uppercase}
+pre{white-space:pre-wrap;background:#f5f6fa;border-radius:8px;padding:14px;font-family:inherit;font-size:14px;line-height:1.55;margin:0}
+.err{background:#fff0f0;color:#b02525;border:1px solid #f3c2c2;padding:12px;border-radius:8px;margin-bottom:18px}
+.hidden{display:none}.small{font-size:12px;color:#5b6475}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.health{font-size:20px;font-weight:750;margin:8px 0 14px}.health.Critical{color:#b02525}.health.At-risk{color:#c92a2a}.health.Needs-attention{color:#b35c00}.health.Healthy{color:#2b8a3e}
+.severity{display:inline-block;padding:3px 9px;border-radius:99px;color:#fff;font-size:12px;font-weight:750;white-space:nowrap}
+.severity.Critical{background:#9c1c1c}.severity.High{background:#e03131}.severity.Medium{background:#f08c00}.severity.Low{background:#4c6ef5}
+.action{border:1px solid #eceef4;border-radius:9px;padding:12px;margin:10px 0}.action h4{margin:0 0 7px}.action .meta{font-size:12px;color:#5b6475;margin-bottom:8px}.action pre{margin-top:8px}
+.scroll{overflow-x:auto}.callout{padding:11px;border-radius:8px;background:#f5f6fa;margin:10px 0}.inline{display:flex;gap:10px;flex-wrap:wrap}.inline>input{flex:1;min-width:200px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Workflow Automation Agent</h1>
+  <p class="sub">Upload a spreadsheet. The agent reads it, finds problems and writes a status report.</p>
+
+  <div class="card">
+    <label for="file">Upload Excel (.xlsx) or CSV</label>
+    <input id="file" type="file" accept=".csv,.xlsx">
+    <label for="url">…or paste a Google Sheets link (must be shared as "Anyone with the link can view")</label>
+    <input id="url" type="url" placeholder="https://docs.google.com/spreadsheets/d/…">
+    <div class="row"><div>
+      <label for="asof">Check deadlines as of</label>
+      <input id="asof" type="date">
+    </div></div>
+    <div class="actions">
+      <button class="primary" id="run">Analyse spreadsheet</button>
+      <button class="ghost" id="sample">Try sample data</button>
+    </div>
+  </div>
+
+  <div id="error" class="err hidden"></div>
+
+  <div id="out" class="hidden">
+    <div class="card"><div class="stats" id="stats"></div></div>
+    <div class="card"><div class="small">Overall project health</div><div id="health" class="health"></div><div class="small" id="healthNote"></div></div>
+    <div class="grid2">
+      <div class="card"><h3 style="margin-top:0">Employee workload</h3><div class="scroll"><table><thead><tr><th>Employee</th><th>Tasks</th><th>Open</th><th>Overdue</th><th>Blocked</th></tr></thead><tbody id="workload"></tbody></table></div></div>
+      <div class="card"><h3 style="margin-top:0">Priority distribution</h3><div class="scroll"><table><thead><tr><th>Priority</th><th>Tasks</th></tr></thead><tbody id="priorities"></tbody></table></div></div>
+    </div>
+    <div class="card"><h3 style="margin-top:0">Critical issues</h3><div id="critical"></div></div>
+    <div class="card"><h3 style="margin-top:0">Recommended next actions</h3><div id="nextActions"></div></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3 style="margin:0">Status report</h3>
+        <span><span class="small" id="engine"></span>
+        <button class="ghost" id="copy">Copy</button>
+        <button class="ghost" id="download">Download</button></span>
+      </div>
+      <pre id="report" style="margin-top:12px"></pre>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Issues found</h3>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Severity</th><th>Row</th><th>Task ID</th><th>Employee</th><th>Project</th><th>Task</th><th>Issue</th><th>Recommended action</th></tr></thead>
+        <tbody id="issues"></tbody>
+      </table></div>
+    </div>
+  </div>
+    <div class="card"><h3 style="margin-top:0">Follow-up notifications &mdash; approval required</h3>
+      <p class="small">Overdue and critical reminders are prepared automatically. Nothing is emailed until an authorized person confirms it.</p>
+      <div class="inline"><input id="approver" placeholder="Approver name"><input id="adminToken" type="password" placeholder="Workflow admin token"></div>
+      <div id="notificationConfig" class="callout"></div><div id="notifications"></div>
+    </div>
+    <div class="card"><h3 style="margin-top:0">Execution history</h3><div id="history" class="small"></div></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "—").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const localToday = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+$("asof").value = localToday;
+
+async function analyse(useSample){
+  const fd = new FormData();
+  fd.append("as_of", $("asof").value);
+  if(useSample){ fd.append("use_sample","1"); }
+  else if($("file").files[0]){ fd.append("file",$("file").files[0]); }
+  else if($("url").value.trim()){ fd.append("sheet_url",$("url").value.trim()); }
+  else { return showError("Choose a file, paste a Google Sheets link, or try the sample data."); }
+  const btns=[$("run"),$("sample")]; btns.forEach(b=>b.disabled=true);
+  $("error").classList.add("hidden");
+  try{
+    const res = await fetch("/api/analyze",{method:"POST",body:fd});
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || "Request failed");
+    render(data);
+  }catch(e){ showError(e.message); }
+  finally{ btns.forEach(b=>b.disabled=false); }
+}
+function showError(m){ $("error").textContent=m; $("error").classList.remove("hidden"); $("out").classList.add("hidden"); }
+function render(d){
+  const stat=(n,l)=>`<div class="stat"><b>${n||0}</b><span>${l}</span></div>`;
+  $("stats").innerHTML = stat(d.total_tasks,"Tasks")+stat(d.affected_records,"Affected records")+stat(d.total_issues,"Total issues")+
+    stat(d.completed_tasks,"Completed")+stat(d.pending_tasks,"Pending")+stat(d.overdue_tasks,"Overdue")+
+    stat(d.blocked_tasks,"Blocked")+stat(d.severity_counts.Critical,"Critical issues");
+  $("health").textContent=d.project_health;
+  $("health").className="health "+d.project_health.replace(/\s+/g,"-");
+  $("healthNote").textContent=`${d.total_tasks} tasks reviewed; ${d.affected_records} distinct records affected by ${d.total_issues} issues as of ${d.as_of}.`;
+  $("workload").innerHTML=Object.entries(d.employee_workload).map(([name,w])=>`<tr><td>${esc(name)}</td><td>${w.tasks}</td><td>${w.open}</td><td>${w.overdue}</td><td>${w.blocked}</td></tr>`).join("")||`<tr><td colspan="5">No tasks</td></tr>`;
+  $("priorities").innerHTML=Object.entries(d.priority_distribution).map(([name,count])=>`<tr><td>${esc(name)}</td><td>${count}</td></tr>`).join("")||`<tr><td colspan="2">No priority values</td></tr>`;
+  const issueCard=f=>`<div class="action"><span class="severity ${esc(f.severity)}">${esc(f.severity)}</span> <b>Row ${f.row}: ${esc(f.task||"Unnamed task")}</b><div class="meta">Owner: ${esc(f.responsible)} | ${esc(f.project||"No project")}</div><div>${esc(f.message)}</div><div class="small">Next: ${esc(f.recommendation)}</div></div>`;
+  $("critical").innerHTML=d.critical_issues.length?d.critical_issues.map(issueCard).join(""):`<div class="callout">No critical issues detected.</div>`;
+  $("nextActions").innerHTML=d.next_actions.length?d.next_actions.map(issueCard).join(""):`<div class="callout">No action is required based on the supplied task data.</div>`;
+  $("report").textContent = d.report;
+  $("engine").textContent = "Written by: " + d.report_engine;
+  $("issues").innerHTML = d.findings.length ? d.findings.map(f=>
+    `<tr><td><span class="severity ${esc(f.severity)}">${esc(f.severity)}</span></td><td>${f.row}</td>
+     <td>${esc(f.task_id)}</td><td>${esc(f.employee||"Unassigned")}</td><td>${esc(f.project)}</td><td>${esc(f.task||"Unnamed task")}</td>
+     <td>${esc(f.message)}</td><td>${esc(f.recommendation)}<br><span class="small">Owner: ${esc(f.responsible)}</span></td></tr>`).join("")
+    : `<tr><td colspan="8">No issues found.</td></tr>`;
+  $("out").classList.remove("hidden");
+  refreshOperations();
+}
+async function refreshOperations(){
+  try{
+    const headers={'X-Admin-Token':$("adminToken").value};
+    const [nRes,hRes]=await Promise.all([fetch('/api/notifications',{headers}),fetch('/api/history?limit=30',{headers})]);
+    const nd=await nRes.json(), hd=await hRes.json();
+    if(!nRes.ok||!hRes.ok){$("notificationConfig").textContent="Enter a valid WORKFLOW_ADMIN_TOKEN to view notification recipients and execution history.";$("notifications").innerHTML="";$("history").innerHTML="";return;}
+    $("notificationConfig").textContent=nd.smtp_ready&&nd.approval_enabled ? "Email and approval are configured. Sending still requires explicit approval." :
+      `Sending locked | configure SMTP (${nd.smtp_ready?'ready':'missing'}) and WORKFLOW_ADMIN_TOKEN (${nd.approval_enabled?'ready':'missing'}).`;
+    $("notifications").innerHTML=nd.actions.length?nd.actions.map(a=>`<div class="action"><h4>${esc(a.subject)}</h4><div class="meta">${esc(a.employee)} | ${esc(a.recipient||'No recipient email')} | ${esc(a.status)} | created ${esc(a.created_at)}</div>
+      <details><summary>Preview notification</summary><pre>${esc(a.body)}</pre></details>
+      <div class="actions">${(a.status==='pending_approval'||a.status==='failed')?`<button class="primary approve" data-id="${esc(a.id)}" ${(!nd.smtp_ready||!nd.approval_enabled||!a.recipient)?'disabled':''}>Approve and send</button>`:''}
+      ${(a.status==='pending_approval'||a.status==='failed'||a.status==='needs_recipient')?`<button class="ghost reject" data-id="${esc(a.id)}">Reject</button>`:''}</div></div>`).join(""):`<div class="callout">No follow-up notifications are pending.</div>`;
+    $("history").innerHTML=hd.events.length?hd.events.map(e=>`<div class="action"><b>${esc(e.event_type.replaceAll('_',' '))}</b> | ${esc(e.created_at)}<br>${esc(JSON.stringify(e.detail))}</div>`).join(""):`<div class="callout">No executions recorded yet.</div>`;
+    document.querySelectorAll('.approve').forEach(button=>button.onclick=()=>approveNotification(button.dataset.id));
+    document.querySelectorAll('.reject').forEach(button=>button.onclick=()=>rejectNotification(button.dataset.id));
+  }catch(e){$("notificationConfig").textContent="Could not load notification/history data: "+e.message;}
+}
+function operationError(message){$("notifications").insertAdjacentHTML('afterbegin',`<div class="err">${esc(message)}</div>`);}
+async function approveNotification(id){
+  if(!window.confirm('Send this email notification now? This action will be recorded.')) return;
+  const approver=$("approver").value.trim(), token=$("adminToken").value;
+  const res=await fetch(`/api/actions/${encodeURIComponent(id)}/approve`,{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Token':token},body:JSON.stringify({confirmed:true,approved_by:approver})});
+  const data=await res.json(); if(!res.ok){operationError(data.error||'Could not send notification.');return;} refreshOperations();
+}
+async function rejectNotification(id){
+  if(!window.confirm('Reject this notification? The rejection will be recorded.')) return;
+  const rejected_by=$("approver").value.trim(), token=$("adminToken").value;
+  const reason=window.prompt('Reason for rejection:'); if(!reason) return;
+  const res=await fetch(`/api/actions/${encodeURIComponent(id)}/reject`,{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Token':token},body:JSON.stringify({confirmed:true,rejected_by,reason})});
+  const data=await res.json(); if(!res.ok){operationError(data.error||'Could not reject notification.');return;} refreshOperations();
+}
+$("run").onclick=()=>analyse(false);
+$("sample").onclick=()=>analyse(true);
+refreshOperations();
+$("copy").onclick=async()=>{ try{ await navigator.clipboard.writeText($("report").textContent); $("copy").textContent="Copied"; setTimeout(()=>$("copy").textContent="Copy",1500);}catch(e){} };
+$("download").onclick=()=>{ const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([$("report").textContent],{type:"text/plain"}));
+  a.download="status-report.txt"; a.click(); };
+</script>
+</body>
+</html>

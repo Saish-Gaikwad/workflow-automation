@@ -1,0 +1,53 @@
+{
+  "as_of": "2026-12-07",
+  "total_rows": 50,
+  "issue_rows": {
+    "missing_task": [
+      4
+    ],
+    "missing_assignee": [
+      5
+    ],
+    "missing_deadline": [
+      6
+    ],
+    "invalid_deadline": [
+      7
+    ],
+    "invalid_status": [
+      8
+    ],
+    "invalid_priority": [
+      9
+    ],
+    "overdue": [
+      10
+    ],
+    "progress_out_of_range": [
+      11,
+      12
+    ],
+    "completed_without_full_progress": [
+      13
+    ],
+    "pending_with_completion_date": [
+      14
+    ],
+    "start_after_deadline": [
+      15
+    ],
+    "actual_hours_high": [
+      16
+    ],
+    "duplicate_task": [
+      18,
+      20
+    ],
+    "blocked": [
+      23
+    ],
+    "due_soon": [
+      3
+    ]
+  }
+}

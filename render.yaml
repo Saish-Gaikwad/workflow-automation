@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: workflow-automation-agent
+    runtime: docker
+    healthCheckPath: /health
+    envVars:
+      - key: WORKFLOW_ADMIN_TOKEN
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: SMTP_STARTTLS
+        value: "true"
+      - key: WORKFLOW_DB_PATH
+        value: instance/workflow_history.sqlite3

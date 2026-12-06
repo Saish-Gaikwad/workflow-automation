@@ -1,0 +1,51 @@
+Task ID,Employee,Employee Email,Project,Task,Start Date,Deadline,Status,Priority,Progress,Completion Date,Actual Hours,Estimated Hours
+TASK-001,Employee 1,employee1@example.test,Project 1,Task 001,2026-12-01,2026-12-22,Completed,Low,100,2026-12-05,5,10
+TASK-002,Employee 2,employee2@example.test,Project 2,Task 002,2026-12-01,2026-12-08,Pending,Low,0,,5,10
+TASK-003,Employee 3,employee3@example.test,Project 3,,2026-12-01,2026-12-22,In Progress,High,25,,5,10
+TASK-004,,,Project 1,Task 004,2026-12-01,2026-12-22,In Progress,Low,25,,5,10
+TASK-005,Employee 5,employee5@example.test,Project 2,Task 005,2026-12-01,,In Progress,Medium,25,,5,10
+TASK-006,Employee 6,employee6@example.test,Project 3,Task 006,2026-12-01,not-a-date,In Progress,High,25,,5,10
+TASK-007,Employee 7,employee7@example.test,Project 1,Task 007,2026-12-01,2026-12-22,Under Review,Low,25,,5,10
+TASK-008,Employee 8,employee8@example.test,Project 2,Task 008,2026-12-01,2026-12-22,In Progress,Ultra,25,,5,10
+TASK-009,Employee 1,employee1@example.test,Project 3,Task 009,2026-10-01,2026-11-27,In Progress,Critical,25,,5,10
+TASK-010,Employee 2,employee2@example.test,Project 1,Task 010,2026-12-01,2026-12-22,In Progress,Low,-5,,5,10
+TASK-011,Employee 3,employee3@example.test,Project 2,Task 011,2026-12-01,2026-12-22,In Progress,Medium,105,,5,10
+TASK-012,Employee 4,employee4@example.test,Project 3,Task 012,2026-12-01,2026-12-22,Completed,High,80,2026-12-06,5,10
+TASK-013,Employee 5,employee5@example.test,Project 1,Task 013,2026-12-01,2026-12-22,Pending,Low,0,2026-12-06,5,10
+TASK-014,Employee 6,employee6@example.test,Project 2,Task 014,2026-12-15,2026-12-10,Pending,Medium,0,,5,10
+TASK-015,Employee 7,employee7@example.test,Project 3,Task 015,2026-12-01,2026-12-22,In Progress,High,25,,250,100
+TASK-016,Employee 8,employee8@example.test,Project 1,Task 016,2026-12-01,2026-12-22,In Progress,Low,25,,5,10
+TASK-016,Employee 1,employee1@example.test,Project 2,Task 017,2026-12-01,2026-12-22,In Progress,Medium,25,,5,10
+,Composite Owner,composite@example.test,Composite Project,Composite duplicate example,2026-12-01,2026-12-22,In Progress,Medium,20,,5,10
+,Composite Owner,composite@example.test,Composite Project,Composite duplicate example,2026-12-01,2026-12-22,In Progress,Medium,20,,5,10
+TASK-020,Employee 4,employee4@example.test,Project 2,Task 020,2026-12-01,2026-12-22,In Progress,Medium,25,,5,10
+TASK-021,Employee 5,employee5@example.test,Project 3,Task 021,2026-12-01,2026-12-22,In Progress,High,25,,5,10
+TASK-022,Employee 6,employee6@example.test,Project 1,Task 022,2026-12-01,2026-12-22,Blocked,High,25,,5,10
+TASK-023,Employee 7,employee7@example.test,Project 2,Task 023,2026-12-01,2026-12-22,In Progress,Medium,25,,5,10
+TASK-024,Employee 8,employee8@example.test,Project 3,Task 024,2026-12-01,2026-12-22,In Progress,High,25,,5,10
+TASK-025,Employee 1,employee1@example.test,Project 1,Task 025,2026-12-01,2026-12-22,In Progress,Low,25,,5,10
+TASK-026,Employee 2,employee2@example.test,Project 2,Task 026,2026-12-01,2026-12-22,In Progress,Medium,25,,5,10
+TASK-027,Employee 3,employee3@example.test,Project 3,Task 027,2026-12-01,2026-12-22,In Progress,High,25,,5,10
+TASK-028,Employee 4,employee4@example.test,Project 1,Task 028,2026-12-01,2026-12-22,In Progress,Low,25,,5,10
+TASK-029,Employee 5,employee5@example.test,Project 2,Task 029,2026-12-01,2026-12-22,In Progress,Medium,25,,5,10
+TASK-030,Employee 6,employee6@example.test,Project 3,Task 030,2026-12-01,2026-12-22,In Progress,High,25,,5,10
+TASK-031,Employee 7,employee7@example.test,Project 1,Task 031,2026-12-01,2026-12-22,In Progress,Low,25,,5,10
+TASK-032,Employee 8,employee8@example.test,Project 2,Task 032,2026-12-01,2026-12-22,In Progress,Medium,25,,5,10
+TASK-033,Employee 1,employee1@example.test,Project 3,Task 033,2026-12-01,2026-12-22,In Progress,High,25,,5,10
+TASK-034,Employee 2,employee2@example.test,Project 1,Task 034,2026-12-01,2026-12-22,In Progress,Low,25,,5,10
+TASK-035,Employee 3,employee3@example.test,Project 2,Task 035,2026-12-01,2026-12-22,In Progress,Medium,25,,5,10
+TASK-036,Employee 4,employee4@example.test,Project 3,Task 036,2026-12-01,2026-12-22,In Progress,High,25,,5,10
+TASK-037,Employee 5,employee5@example.test,Project 1,Task 037,2026-12-01,2026-12-22,In Progress,Low,25,,5,10
+TASK-038,Employee 6,employee6@example.test,Project 2,Task 038,2026-12-01,2026-12-22,In Progress,Medium,25,,5,10
+TASK-039,Employee 7,employee7@example.test,Project 3,Task 039,2026-12-01,2026-12-22,In Progress,High,25,,5,10
+TASK-040,Employee 8,employee8@example.test,Project 1,Task 040,2026-12-01,2026-12-22,In Progress,Low,25,,5,10
+TASK-041,Employee 1,employee1@example.test,Project 2,Task 041,2026-12-01,2026-12-22,In Progress,Medium,25,,5,10
+TASK-042,Employee 2,employee2@example.test,Project 3,Task 042,2026-12-01,2026-12-22,In Progress,High,25,,5,10
+TASK-043,Employee 3,employee3@example.test,Project 1,Task 043,2026-12-01,2026-12-22,In Progress,Low,25,,5,10
+TASK-044,Employee 4,employee4@example.test,Project 2,Task 044,2026-12-01,2026-12-22,In Progress,Medium,25,,5,10
+TASK-045,Employee 5,employee5@example.test,Project 3,Task 045,2026-12-01,2026-12-22,In Progress,High,25,,5,10
+TASK-046,Employee 6,employee6@example.test,Project 1,Task 046,2026-12-01,2026-12-22,In Progress,Low,25,,5,10
+TASK-047,Employee 7,employee7@example.test,Project 2,Task 047,2026-12-01,2026-12-22,In Progress,Medium,25,,5,10
+TASK-048,Employee 8,employee8@example.test,Project 3,Task 048,2026-12-01,2026-12-22,In Progress,High,25,,5,10
+TASK-049,Employee 1,employee1@example.test,Project 1,Task 049,2026-12-01,2026-12-22,In Progress,Low,25,,5,10
+TASK-050,Employee 2,employee2@example.test,Project 2,Task 050,2026-12-01,2026-12-22,In Progress,Medium,25,,5,10
