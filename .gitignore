@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .env
 .venv/
 venv/
@@ -7,3 +8,45 @@ __pycache__/
 .coverage
 htmlcov/
 instance/
+=======
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Test and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Temporary files
+*.tmp
+*.bak
+>>>>>>> a19900bfa0a405cf79b953cdfb383d75a7779cf3
